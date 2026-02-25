@@ -1,760 +1,2835 @@
-[
-    {
-        "timestamp": "2026-02-25 17:08:02",
-        "id": 0,
-        "class": "audit",
-        "event": "startup",
-        "connection_id": 0,
-        "account": {
-            "user": "skip-grants user",
-            "host": ""
-        },
-        "login": {
-            "user": "",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "startup_data": {
-            "server_id": 1,
-            "os_version": "x86_64-Linux",
-            "mysql_version": "9.6.0-commercial",
-            "args": [
-                "/home/jnowakowski/bin/mysql_upstream/9.6.0/usr/sbin/mysqld",
-                "--defaults-file=/home/jnowakowski/source/tasks/PS-10339-make-audit_log_filter_format_new_uniform/my-96up.cnf"
-            ]
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 0,
-        "class": "connection",
-        "event": "connect",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "connection_data": {
-            "connection_type": "socket",
-            "status": 0,
-            "db": "",
-            "connection_attributes": {
-                "_pid": "450010",
-                "_platform": "x86_64",
-                "_os": "Linux",
-                "_client_name": "libmysql",
-                "os_user": "jnowakowski",
-                "_client_version": "9.6.0",
-                "program_name": "mysql"
-            }
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 1,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "select",
-            "status": 0,
-            "query": "select @@version_comment limit 1"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 2,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "error",
-            "status": 1064,
-            "query": "select $$"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 3,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "change_db",
-            "status": 0,
-            "query": "USE mysql"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 4,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "create_table",
-            "status": 0,
-            "query": "CREATE TABLE test (\n id int\n)"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 5,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "alter_table",
-            "status": 0,
-            "query": "ALTER TABLE test\nADD field int"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 6,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "create_index",
-            "status": 0,
-            "query": "CREATE UNIQUE INDEX test_idx\nON test (id)"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 7,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "begin",
-            "status": 0,
-            "query": "START TRANSACTION"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 8,
-        "class": "table_access",
-        "event": "insert",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "table_access_data": {
-            "db": "mysql",
-            "table": "test",
-            "query": "INSERT INTO test (id, field)\nVALUES (100, 200)",
-            "sql_command": "insert"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 9,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "insert",
-            "status": 0,
-            "query": "INSERT INTO test (id, field)\nVALUES (100, 200)"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 10,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "commit",
-            "status": 0,
-            "query": "COMMIT"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 11,
-        "class": "table_access",
-        "event": "update",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "table_access_data": {
-            "db": "mysql",
-            "table": "test",
-            "query": "UPDATE test\nSET field = 300\nWHERE field = 200",
-            "sql_command": "update"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 12,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "update",
-            "status": 0,
-            "query": "UPDATE test\nSET field = 300\nWHERE field = 200"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 13,
-        "class": "table_access",
-        "event": "delete",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "table_access_data": {
-            "db": "mysql",
-            "table": "test",
-            "query": "DELETE FROM test",
-            "sql_command": "delete"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 14,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "delete",
-            "status": 0,
-            "query": "DELETE FROM test"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 15,
-        "class": "table_access",
-        "event": "read",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "table_access_data": {
-            "db": "mysql",
-            "table": "test",
-            "query": "SELECT * FROM test",
-            "sql_command": "select"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 16,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "select",
-            "status": 0,
-            "query": "SELECT * FROM test"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 17,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "alter_table",
-            "status": 0,
-            "query": "ALTER TABLE test\nDROP INDEX test_idx"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 18,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "drop_table",
-            "status": 0,
-            "query": "DROP TABLE test"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 19,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "select",
-            "status": 1146,
-            "query": "SELECT * FROM non_existent_table"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 20,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "create_procedure",
-            "status": 0,
-            "query": "CREATE PROCEDURE stored_proc()\nBEGIN\n  SELECT 10;\nEND"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 21,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "call_procedure",
-            "status": 0,
-            "query": "CALL stored_proc()"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 22,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "drop_procedure",
-            "status": 0,
-            "query": "DROP PROCEDURE stored_proc"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 23,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "call_procedure",
-            "status": 1305,
-            "query": "CALL stored_proc()"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 24,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "set_option",
-            "status": 0,
-            "query": "SET GLOBAL max_execution_time = 0"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 25,
-        "class": "general",
-        "event": "status",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "flush",
-            "status": 0,
-            "query": "FLUSH TABLES"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:04",
-        "id": 26,
-        "class": "connection",
-        "event": "disconnect",
-        "connection_id": 10,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "connection_data": {
-            "connection_type": "socket"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:07",
-        "id": 0,
-        "class": "connection",
-        "event": "connect",
-        "connection_id": 11,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "connection_data": {
-            "connection_type": "socket",
-            "status": 0,
-            "db": "",
-            "connection_attributes": {
-                "_pid": "450047",
-                "_platform": "x86_64",
-                "_os": "Linux",
-                "_client_name": "libmysql",
-                "_client_version": "9.6.0",
-                "program_name": "mysqladmin"
-            }
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:07",
-        "id": 1,
-        "class": "general",
-        "event": "status",
-        "connection_id": 11,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "select",
-            "status": 0,
-            "query": "SELECT @@datadir, @@pid_file"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:07",
-        "id": 2,
-        "class": "general",
-        "event": "status",
-        "connection_id": 11,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "general_data": {
-            "command": "Query",
-            "sql_command": "shutdown",
-            "status": 0,
-            "query": "shutdown"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:07",
-        "id": 3,
-        "class": "connection",
-        "event": "disconnect",
-        "connection_id": 11,
-        "account": {
-            "user": "root",
-            "host": "localhost"
-        },
-        "login": {
-            "user": "root",
-            "os": "",
-            "ip": "",
-            "proxy": ""
-        },
-        "connection_data": {
-            "connection_type": "socket"
-        }
-    },
-    {
-        "timestamp": "2026-02-25 17:08:07",
-        "id": 4,
-        "class": "audit",
-        "event": "shutdown",
-        "connection_id": 0,
-        "shutdown_data": {
-            "server_id": 1
-        }
-    }
-]
+<?xml version="1.0" ?>
+<AUDIT>
+  <AUDIT_RECORD>
+    <NAME>Audit</NAME>
+    <RECORD_ID>0_2026-02-25T18:29:05</RECORD_ID>
+    <SERVER_ID>1</SERVER_ID>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>change_db</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>1_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>USE mysql</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>change_db</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>2_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>USE mysql</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>change_db</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>3_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>USE mysql</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>4_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @have_percona_telemetry= (SELECT COUNT(*) FROM mysql.component WHERE component_urn='file://component_percona_telemetry')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>5_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @have_percona_telemetry= (SELECT COUNT(*) FROM mysql.component WHERE component_urn='file://component_percona_telemetry')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>6_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @have_percona_telemetry= (SELECT COUNT(*) FROM mysql.component WHERE component_urn='file://component_percona_telemetry')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>7_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @cmd= 'INSERT INTO mysql.component(component_group_id, component_urn) VALUES (1, &quot;file://component_percona_telemetry&quot;);'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>8_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @cmd= 'INSERT INTO mysql.component(component_group_id, component_urn) VALUES (1, &quot;file://component_percona_telemetry&quot;);'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>9_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @cmd= 'INSERT INTO mysql.component(component_group_id, component_urn) VALUES (1, &quot;file://component_percona_telemetry&quot;);'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>10_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @str = IF(@have_percona_telemetry = 0, @cmd, 'SET @dummy = 0')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>11_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @str = IF(@have_percona_telemetry = 0, @cmd, 'SET @dummy = 0')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>12_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @str = IF(@have_percona_telemetry = 0, @cmd, 'SET @dummy = 0')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>13_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>14_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Prepare</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>15_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>16_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>execute_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>17_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>EXECUTE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>execute</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>18_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>EXECUTE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>19_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>20_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>21_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>execute</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>22_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>dealloc_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>23_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>DROP PREPARE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>deallocate_prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>24_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>DROP PREPARE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>deallocate_prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>25_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>DROP PREPARE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>26_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @group_id= (SELECT LAST_INSERT_ID())</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>27_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @group_id= (SELECT LAST_INSERT_ID())</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>28_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @group_id= (SELECT LAST_INSERT_ID())</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>29_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @cmd= 'UPDATE mysql.component SET component_group_id=@group_id WHERE component_id=@group_id;'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>30_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @cmd= 'UPDATE mysql.component SET component_group_id=@group_id WHERE component_id=@group_id;'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>31_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @cmd= 'UPDATE mysql.component SET component_group_id=@group_id WHERE component_id=@group_id;'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>32_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @str = IF(@have_percona_telemetry = 0, @cmd, 'SET @dummy = 0')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>33_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @str = IF(@have_percona_telemetry = 0, @cmd, 'SET @dummy = 0')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>34_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @str = IF(@have_percona_telemetry = 0, @cmd, 'SET @dummy = 0')</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>35_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>36_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Prepare</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>37_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>38_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>PREPARE stmt FROM @str</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>execute_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>39_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>EXECUTE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>execute</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>40_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>EXECUTE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>41_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>42_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>43_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>execute</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>44_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>SET @dummy = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>dealloc_sql</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>45_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>DROP PREPARE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>deallocate_prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>46_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>DROP PREPARE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>deallocate_prepare</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>47_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>DROP PREPARE stmt</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>48_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>INSERT IGNORE INTO mysql.user VALUES ('localhost','percona.telemetry','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'caching_sha2_password','$A$005$THISISACOMBINATIONOFINVALIDSALTANDPASSWORDTHATMUSTNEVERBRBEUSED','N',CURRENT_TIMESTAMP,NULL,'Y', 'N', 'N', NULL, NULL, NULL, NULL)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>49_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>INSERT IGNORE INTO mysql.user VALUES ('localhost','percona.telemetry','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'caching_sha2_password','$A$005$THISISACOMBINATIONOFINVALIDSALTANDPASSWORDTHATMUSTNEVERBRBEUSED','N',CURRENT_TIMESTAMP,NULL,'Y', 'N', 'N', NULL, NULL, NULL, NULL)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableInsert</NAME>
+    <RECORD_ID>50_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>INSERT IGNORE INTO mysql.user VALUES ('localhost','percona.telemetry','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'caching_sha2_password','$A$005$THISISACOMBINATIONOFINVALIDSALTANDPASSWORDTHATMUSTNEVERBRBEUSED','N',CURRENT_TIMESTAMP,NULL,'Y', 'N', 'N', NULL, NULL, NULL, NULL)</SQLTEXT>
+    <TABLE>user</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>51_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>INSERT IGNORE INTO mysql.user VALUES ('localhost','percona.telemetry','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','N','','','','',0,0,0,0,'caching_sha2_password','$A$005$THISISACOMBINATIONOFINVALIDSALTANDPASSWORDTHATMUSTNEVERBRBEUSED','N',CURRENT_TIMESTAMP,NULL,'Y', 'N', 'N', NULL, NULL, NULL, NULL)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>52_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Select_priv = 'Y', Repl_slave_priv = 'Y', Repl_client_priv = 'Y' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>53_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Select_priv = 'Y', Repl_slave_priv = 'Y', Repl_client_priv = 'Y' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableUpdate</NAME>
+    <RECORD_ID>54_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Select_priv = 'Y', Repl_slave_priv = 'Y', Repl_client_priv = 'Y' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <TABLE>user</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>55_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Select_priv = 'Y', Repl_slave_priv = 'Y', Repl_client_priv = 'Y' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>56_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Shutdown_priv = 'N', Super_priv = 'N', Create_role_priv = 'N', Drop_role_priv = 'N' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>57_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Shutdown_priv = 'N', Super_priv = 'N', Create_role_priv = 'N', Drop_role_priv = 'N' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableUpdate</NAME>
+    <RECORD_ID>58_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Shutdown_priv = 'N', Super_priv = 'N', Create_role_priv = 'N', Drop_role_priv = 'N' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <TABLE>user</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>4</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>59_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>UPDATE mysql.user SET Shutdown_priv = 'N', Super_priv = 'N', Create_role_priv = 'N', Drop_role_priv = 'N' WHERE User = 'percona.telemetry' AND Host = 'localhost'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>0</CONNECTION_ID>
+    <HOST/>
+    <IP/>
+    <NAME>Execute</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>60_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>CREATE TABLE performance_schema.innodb_redo_log_files(
+`FILE_ID` BIGINT NOT NULL COMMENT 'Id of the file.',
+`FILE_NAME` VARCHAR(2000) NOT NULL COMMENT 'Path to the file.',
+`START_LSN` BIGINT NOT NULL COMMENT 'LSN of the first block in the file.',
+`END_LSN` BIGINT NOT NULL COMMENT 'LSN after the last block in the file.',
+`SIZE_IN_BYTES` BIGINT NOT NULL COMMENT 'Size of the file (in bytes).',
+`IS_FULL` TINYINT NOT NULL COMMENT '1 iff file has no free space inside.',
+`CONSUMER_LEVEL` INT NOT NULL COMMENT 'All redo log consumers registered on smaller levels than this value, have already consumed this file.'
+)engine = 'performance_schema'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER>skip-grants user[] @  []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>0</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>61_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>CREATE TABLE performance_schema.innodb_redo_log_files(
+`FILE_ID` BIGINT NOT NULL COMMENT 'Id of the file.',
+`FILE_NAME` VARCHAR(2000) NOT NULL COMMENT 'Path to the file.',
+`START_LSN` BIGINT NOT NULL COMMENT 'LSN of the first block in the file.',
+`END_LSN` BIGINT NOT NULL COMMENT 'LSN after the last block in the file.',
+`SIZE_IN_BYTES` BIGINT NOT NULL COMMENT 'Size of the file (in bytes).',
+`IS_FULL` TINYINT NOT NULL COMMENT '1 iff file has no free space inside.',
+`CONSUMER_LEVEL` INT NOT NULL COMMENT 'All redo log consumers registered on smaller levels than this value, have already consumed this file.'
+)engine = 'performance_schema'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>0</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>62_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT>CREATE TABLE performance_schema.innodb_redo_log_files(
+`FILE_ID` BIGINT NOT NULL COMMENT 'Id of the file.',
+`FILE_NAME` VARCHAR(2000) NOT NULL COMMENT 'Path to the file.',
+`START_LSN` BIGINT NOT NULL COMMENT 'LSN of the first block in the file.',
+`END_LSN` BIGINT NOT NULL COMMENT 'LSN after the last block in the file.',
+`SIZE_IN_BYTES` BIGINT NOT NULL COMMENT 'Size of the file (in bytes).',
+`IS_FULL` TINYINT NOT NULL COMMENT '1 iff file has no free space inside.',
+`CONSUMER_LEVEL` INT NOT NULL COMMENT 'All redo log consumers registered on smaller levels than this value, have already consumed this file.'
+)engine = 'performance_schema'</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <AUTH_PLUGIN/>
+    <COMMAND_CLASS/>
+    <CONNECTION_ID>0</CONNECTION_ID>
+    <HOST/>
+    <NAME>Auth Flush</NAME>
+    <NEW_HOST/>
+    <NEW_USER/>
+    <RECORD_ID>63_2026-02-25T18:29:05</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+    <USER/>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <NAME>Server Startup</NAME>
+    <RECORD_ID>64_2026-02-25T18:29:05</RECORD_ID>
+    <STARTUP_OPTIONS>/home/jnowakowski/source/percona-server-8.0-install-debug_gcc14/bin/mysqld --loose-audit_log_filter_format=NEW ----args-separator---- ----args-separator----</STARTUP_OPTIONS>
+    <TIMESTAMP>2026-02-25T18:29:05</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>Connection</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <CONNECTION_TYPE>Socket</CONNECTION_TYPE>
+    <DB/>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Pre Authenticate</NAME>
+    <OS_LOGIN/>
+    <PRIV_USER/>
+    <PROXY_USER/>
+    <RECORD_ID>65_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER/>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>connect</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Connect</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>66_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>Connection</COMMAND_CLASS>
+    <CONNECTION_ATTRIBUTES>
+      <ATTRIBUTE>
+        <NAME>_pid</NAME>
+        <VALUE>464239</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_platform</NAME>
+        <VALUE>x86_64</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_os</NAME>
+        <VALUE>Linux</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_name</NAME>
+        <VALUE>libmysql</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>os_user</NAME>
+        <VALUE>jnowakowski</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_version</NAME>
+        <VALUE>8.0.44-35</VALUE>
+      </ATTRIBUTE>
+    </CONNECTION_ATTRIBUTES>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <CONNECTION_TYPE>Socket</CONNECTION_TYPE>
+    <DB/>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Connect</NAME>
+    <OS_LOGIN/>
+    <PRIV_USER>root</PRIV_USER>
+    <PROXY_USER/>
+    <RECORD_ID>67_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>68_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>69_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>select @@version_comment limit 1</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>70_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>select @@version_comment limit 1</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Variable Get</NAME>
+    <RECORD_ID>71_2026-02-25T18:29:07</RECORD_ID>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <VARIABLE_NAME>version_comment</VARIABLE_NAME>
+    <VARIABLE_VALUE>Source distribution</VARIABLE_VALUE>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>72_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>select @@version_comment limit 1</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>73_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>select @@version_comment limit 1</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>74_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>select @@version_comment limit 1</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>75_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>76_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>77_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT DATABASE()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>78_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT DATABASE()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>79_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT DATABASE()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>80_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT DATABASE()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>81_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT DATABASE()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>82_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>init_db</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>83_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>init db</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Init DB</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>84_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS/>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>85_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>init db</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Init DB</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>86_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>init_db</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>87_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>88_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>89_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE TABLE test (
+ id int
+)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>90_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE TABLE test (
+ id int
+)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>91_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE TABLE test (
+ id int
+)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>92_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE TABLE test (
+ id int
+)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>93_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE TABLE test (
+ id int
+)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>94_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>95_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>96_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+ADD field int</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>97_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+ADD field int</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>98_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+ADD field int</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>99_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+ADD field int</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>100_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+ADD field int</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>101_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>102_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_index</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>103_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE UNIQUE INDEX test_idx
+ON test (id)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_index</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>104_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE UNIQUE INDEX test_idx
+ON test (id)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_index</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>105_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE UNIQUE INDEX test_idx
+ON test (id)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_index</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>106_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE UNIQUE INDEX test_idx
+ON test (id)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_index</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>107_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE UNIQUE INDEX test_idx
+ON test (id)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>108_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>109_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>begin</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>110_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>START TRANSACTION</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>begin</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>111_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>START TRANSACTION</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>begin</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>112_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>START TRANSACTION</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>begin</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>113_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>START TRANSACTION</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>begin</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>114_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>START TRANSACTION</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>115_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>116_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>117_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>INSERT INTO test (id, field)
+VALUES (100, 200)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>118_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>INSERT INTO test (id, field)
+VALUES (100, 200)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableInsert</NAME>
+    <RECORD_ID>119_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>INSERT INTO test (id, field)
+VALUES (100, 200)</SQLTEXT>
+    <TABLE>test</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>120_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>INSERT INTO test (id, field)
+VALUES (100, 200)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>121_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>INSERT INTO test (id, field)
+VALUES (100, 200)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>insert</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>122_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>INSERT INTO test (id, field)
+VALUES (100, 200)</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>123_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>124_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>commit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>125_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>COMMIT</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>commit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>126_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>COMMIT</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>commit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>127_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>COMMIT</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>commit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>128_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>COMMIT</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>commit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>129_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>COMMIT</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>130_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>131_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>132_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>UPDATE test
+SET field = 300
+WHERE field = 200</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>133_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>UPDATE test
+SET field = 300
+WHERE field = 200</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableUpdate</NAME>
+    <RECORD_ID>134_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>UPDATE test
+SET field = 300
+WHERE field = 200</SQLTEXT>
+    <TABLE>test</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>135_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>UPDATE test
+SET field = 300
+WHERE field = 200</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>136_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>UPDATE test
+SET field = 300
+WHERE field = 200</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>update</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>137_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>UPDATE test
+SET field = 300
+WHERE field = 200</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>138_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>139_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>delete</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>140_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DELETE FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>delete</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>141_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DELETE FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>delete</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableDelete</NAME>
+    <RECORD_ID>142_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DELETE FROM test</SQLTEXT>
+    <TABLE>test</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>delete</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>143_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DELETE FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>delete</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>144_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DELETE FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>delete</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>145_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DELETE FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>146_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>147_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>148_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>149_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>TableRead</NAME>
+    <RECORD_ID>150_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM test</SQLTEXT>
+    <TABLE>test</TABLE>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>151_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>152_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>153_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>154_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>155_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>156_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+DROP INDEX test_idx</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>157_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+DROP INDEX test_idx</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>158_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+DROP INDEX test_idx</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>159_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+DROP INDEX test_idx</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>alter_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>160_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>ALTER TABLE test
+DROP INDEX test_idx</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>161_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>162_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>163_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP TABLE test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>164_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP TABLE test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>165_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP TABLE test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>166_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP TABLE test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_table</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>167_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP TABLE test</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>168_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>169_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>170_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM non_existent_table</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>171_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM non_existent_table</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Table 'mysql.non_existent_table' doesn't exist</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>172_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM non_existent_table</SQLTEXT>
+    <STATUS>1146</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>173_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM non_existent_table</SQLTEXT>
+    <STATUS>1146</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>174_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT * FROM non_existent_table</SQLTEXT>
+    <STATUS>1146</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>175_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>1146</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>176_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>177_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE PROCEDURE stored_proc()
+BEGIN
+  SELECT 10;
+END</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>178_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE PROCEDURE stored_proc()
+BEGIN
+  SELECT 10;
+END</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>179_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE PROCEDURE stored_proc()
+BEGIN
+  SELECT 10;
+END</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>180_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE PROCEDURE stored_proc()
+BEGIN
+  SELECT 10;
+END</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>create_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>181_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CREATE PROCEDURE stored_proc()
+BEGIN
+  SELECT 10;
+END</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>182_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>183_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>184_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>185_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <DB>mysql</DB>
+    <NAME>Stored Program</NAME>
+    <RECORD_ID>186_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STORED_PROGRAM>stored_proc</STORED_PROGRAM>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Nested Start</NAME>
+    <RECORD_ID>187_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT 10</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Nested Status End</NAME>
+    <RECORD_ID>188_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT 10</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>189_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SELECT 10</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>190_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>191_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>192_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>193_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>194_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>195_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP PROCEDURE stored_proc</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>196_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP PROCEDURE stored_proc</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>197_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP PROCEDURE stored_proc</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>198_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP PROCEDURE stored_proc</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>drop_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>199_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>DROP PROCEDURE stored_proc</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>200_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>201_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>202_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>203_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>PROCEDURE mysql.stored_proc does not exist</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>204_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>1305</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>205_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>1305</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>call_procedure</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>206_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>CALL stored_proc()</SQLTEXT>
+    <STATUS>1305</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>207_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>1305</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>208_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>209_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SET GLOBAL max_execution_time = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>210_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SET GLOBAL max_execution_time = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Variable Set</NAME>
+    <RECORD_ID>211_2026-02-25T18:29:07</RECORD_ID>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <VARIABLE_NAME>max_execution_time</VARIABLE_NAME>
+    <VARIABLE_VALUE>0</VARIABLE_VALUE>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>212_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SET GLOBAL max_execution_time = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>213_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SET GLOBAL max_execution_time = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>set_option</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>214_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>SET GLOBAL max_execution_time = 0</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>215_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>216_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>flush</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>217_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>FLUSH TABLES</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>flush</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>218_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>FLUSH TABLES</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>flush</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>219_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>FLUSH TABLES</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>flush</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>220_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>FLUSH TABLES</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>flush</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>221_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT>FLUSH TABLES</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>222_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>quit</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>223_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>quit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Quit</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>224_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS/>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>225_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>quit</COMMAND_CLASS>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Quit</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>226_2026-02-25T18:29:07</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>quit</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>227_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>Connection</COMMAND_CLASS>
+    <CONNECTION_ATTRIBUTES>
+      <ATTRIBUTE>
+        <NAME>_pid</NAME>
+        <VALUE>464239</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_platform</NAME>
+        <VALUE>x86_64</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_os</NAME>
+        <VALUE>Linux</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_name</NAME>
+        <VALUE>libmysql</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>os_user</NAME>
+        <VALUE>jnowakowski</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_version</NAME>
+        <VALUE>8.0.44-35</VALUE>
+      </ATTRIBUTE>
+    </CONNECTION_ATTRIBUTES>
+    <CONNECTION_ID>11</CONNECTION_ID>
+    <CONNECTION_TYPE>Socket</CONNECTION_TYPE>
+    <DB>mysql</DB>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Disconnect</NAME>
+    <OS_LOGIN/>
+    <PRIV_USER>root</PRIV_USER>
+    <PROXY_USER/>
+    <RECORD_ID>228_2026-02-25T18:29:07</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:07</TIMESTAMP>
+    <USER>root</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>Connection</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <CONNECTION_TYPE>Socket</CONNECTION_TYPE>
+    <DB/>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Pre Authenticate</NAME>
+    <OS_LOGIN/>
+    <PRIV_USER/>
+    <PROXY_USER/>
+    <RECORD_ID>229_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER/>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>connect</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Connect</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>230_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT/>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>Connection</COMMAND_CLASS>
+    <CONNECTION_ATTRIBUTES>
+      <ATTRIBUTE>
+        <NAME>_pid</NAME>
+        <VALUE>464288</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_platform</NAME>
+        <VALUE>x86_64</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_os</NAME>
+        <VALUE>Linux</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_name</NAME>
+        <VALUE>libmysql</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_version</NAME>
+        <VALUE>8.0.44-35</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>program_name</NAME>
+        <VALUE>mysqladmin</VALUE>
+      </ATTRIBUTE>
+    </CONNECTION_ATTRIBUTES>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <CONNECTION_TYPE>Socket</CONNECTION_TYPE>
+    <DB/>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Connect</NAME>
+    <OS_LOGIN/>
+    <PRIV_USER>root</PRIV_USER>
+    <PROXY_USER/>
+    <RECORD_ID>231_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>232_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>233_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>SELECT @@datadir, @@pid_file</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>234_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>SELECT @@datadir, @@pid_file</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <NAME>Variable Get</NAME>
+    <RECORD_ID>235_2026-02-25T18:29:10</RECORD_ID>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <VARIABLE_NAME>datadir</VARIABLE_NAME>
+    <VARIABLE_VALUE>/home/jnowakowski/source/tasks/PS-10339-make-audit_log_filter_format_new_uniform/db80/</VARIABLE_VALUE>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <NAME>Variable Get</NAME>
+    <RECORD_ID>236_2026-02-25T18:29:10</RECORD_ID>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <VARIABLE_NAME>pid_file</VARIABLE_NAME>
+    <VARIABLE_VALUE>/home/jnowakowski/source/tasks/PS-10339-make-audit_log_filter_format_new_uniform/db80/jnowakowski-laptop.pid</VARIABLE_VALUE>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>237_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>SELECT @@datadir, @@pid_file</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>238_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>SELECT @@datadir, @@pid_file</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>select</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>239_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>SELECT @@datadir, @@pid_file</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>240_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command Start</NAME>
+    <RECORD_ID>241_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>shutdown</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>242_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>shutdown</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>shutdown</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <NAME>Query Start</NAME>
+    <RECORD_ID>243_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>shutdown</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>shutdown</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>244_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>shutdown</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>shutdown</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <NAME>Query Status End</NAME>
+    <RECORD_ID>245_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>shutdown</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>shutdown</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME/>
+    <OS_LOGIN/>
+    <RECORD_ID>246_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>shutdown</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>shutdown</COMMAND_CLASS>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Query</NAME>
+    <OS_LOGIN/>
+    <RECORD_ID>247_2026-02-25T18:29:10</RECORD_ID>
+    <SQLTEXT>shutdown</SQLTEXT>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root[root] @ localhost []</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>query</COMMAND_CLASS>
+    <CONNECTION_ID>1</CONNECTION_ID>
+    <NAME>Command End</NAME>
+    <RECORD_ID>248_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <COMMAND_CLASS>Connection</COMMAND_CLASS>
+    <CONNECTION_ATTRIBUTES>
+      <ATTRIBUTE>
+        <NAME>_pid</NAME>
+        <VALUE>464288</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_platform</NAME>
+        <VALUE>x86_64</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_os</NAME>
+        <VALUE>Linux</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_name</NAME>
+        <VALUE>libmysql</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>_client_version</NAME>
+        <VALUE>8.0.44-35</VALUE>
+      </ATTRIBUTE>
+      <ATTRIBUTE>
+        <NAME>program_name</NAME>
+        <VALUE>mysqladmin</VALUE>
+      </ATTRIBUTE>
+    </CONNECTION_ATTRIBUTES>
+    <CONNECTION_ID>12</CONNECTION_ID>
+    <CONNECTION_TYPE>Socket</CONNECTION_TYPE>
+    <DB/>
+    <HOST>localhost</HOST>
+    <IP/>
+    <NAME>Disconnect</NAME>
+    <OS_LOGIN/>
+    <PRIV_USER>root</PRIV_USER>
+    <PROXY_USER/>
+    <RECORD_ID>249_2026-02-25T18:29:10</RECORD_ID>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+    <USER>root</USER>
+  </AUDIT_RECORD>
+  <AUDIT_RECORD>
+    <NAME>Server Shutdown</NAME>
+    <RECORD_ID>250_2026-02-25T18:29:10</RECORD_ID>
+    <SHUTDOWN_REASON>Shutdown</SHUTDOWN_REASON>
+    <STATUS>0</STATUS>
+    <TIMESTAMP>2026-02-25T18:29:10</TIMESTAMP>
+  </AUDIT_RECORD>
+</AUDIT>
